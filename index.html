@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work Space 후원하기</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:#F3FBF6;color:#16171C;-webkit-font-smoothing:antialiased}
+.w{max-width:440px;margin:0 auto;padding:28px 20px 40px}
+.top{display:flex;align-items:center;gap:12px}.top img{width:44px;height:44px;border-radius:12px}.top b{font-size:19px}
+h1{font-size:26px;line-height:1.35;margin:28px 0 8px}
+p.l{color:#5B616B;font-size:15px;line-height:1.65;margin:0}
+.card{background:#fff;border:1px solid #E3E7EC;border-radius:18px;padding:20px;margin-top:24px;box-shadow:0 10px 30px rgba(16,24,40,.07)}
+.k{font-size:13px;color:#7A808A;font-weight:600}
+.acc{font-size:25px;font-weight:800;letter-spacing:.02em;margin:6px 0 2px}
+.who{font-size:14px;color:#5B616B}
+button,a.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:14px;border:0;font-size:16px;font-weight:700;margin-top:12px;cursor:pointer;text-decoration:none;font-family:inherit}
+.copy{background:#16171C;color:#fff}.toss{background:#0064FF;color:#fff}
+.ok{background:#16A34A!important}
+.note{font-size:13px;color:#7A808A;line-height:1.6;margin-top:18px}
+.foot{font-size:12px;color:#A0A5AF;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><img src="logo.png" alt=""><b>Work Space</b></div>
+  <h1>개발자에게 커피 한 잔 ☕</h1>
+  <p class="l">Work Space는 무료로 만들어 나누는 프로그램이에요.<br>도움이 되셨다면 마음만큼 후원해 주세요. 받은 후원은 여러 개발자가 함께 보는 모임통장에서 투명하게 관리해요.</p>
+  <div class="card">
+    <div class="k">받는 계좌</div>
+    <div class="acc" id="acc">1002-9186-1537</div>
+    <div class="who">토스뱅크 · Work Space 모임통장</div>
+    <button class="copy" id="copy">계좌번호 복사</button>
+    <a class="btn toss" id="toss" href="supertoss://send?bank=%ED%86%A0%EC%8A%A4%EB%B1%85%ED%81%AC&accountNo=100291861537&origin=qr">토스로 보내기</a>
+    <div class="note">‘토스로 보내기’가 안 열리면 계좌번호를 복사해 쓰시는 은행 앱에 붙여 넣어 주세요.<br>후원은 자발적이며, 후원하지 않아도 모든 기능을 똑같이 쓸 수 있어요.</div>
+  </div>
+  <div class="foot">Work Space 후원 안내</div>
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', async function(){
+  var t = '100291861537', b = this;
+  try { await navigator.clipboard.writeText(t); }
+  catch(e){ var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+  b.textContent = '복사했어요 · 토스뱅크 1002-9186-1537'; b.classList.add('ok');
+  setTimeout(function(){ b.textContent = '계좌번호 복사'; b.classList.remove('ok'); }, 2500);
+});
+</script>
+</body>
+</html>
